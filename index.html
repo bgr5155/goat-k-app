@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <html lang="hi">
-<  <!-- PWA & Android APK Settings -->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Goat K ($GK) - Crypto Exchange</title>
+  <meta name="description" content="Goat K ($GK) Crypto Exchange - Buy, Stake & Earn Rewards" />
   <meta name="theme-color" content="#0b0e11" />
+  <meta name="background-color" content="#0b0e11" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Goat K" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="icon" type="image/png" sizes="192x192" href="https://cdn-icons-png.flaticon.com/512/1490/1490853.png" />
-  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1490/1490853.png" />
->
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Goat K ($GK) - Crypto Exchange & Rewards</title>
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
@@ -27,130 +28,210 @@
       --red: #f6465d;
       --border: #2b3139;
     }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
+
     body {
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
-      padding-bottom: 75px;
+      min-height: 100vh;
+      padding-bottom: 76px;
+      overflow-x: hidden;
     }
-    header {
-      background: var(--card);
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 14, 17, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
       padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 10;
     }
-    .logo {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--primary);
+
+    .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 18px;
     }
-    .badge {
-      background: rgba(240, 185, 11, 0.15);
-      color: var(--primary);
-      padding: 3px 8px;
-      border-radius: 6px;
+
+    .coin-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f0b90b, #d99b00);
+      color: #181a20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .admin-trigger {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 8px;
       font-size: 12px;
+      cursor: pointer;
     }
+
+    /* Container & Cards */
     .container {
       max-width: 480px;
       margin: 0 auto;
       padding: 16px;
     }
+
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
     }
-    .title {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 10px;
-      color: var(--text);
+
+    .hero-balance {
+      background: linear-gradient(145deg, #1e2329, #14171c);
+      border: 1px solid rgba(240, 185, 11, 0.3);
     }
-    .muted {
+
+    .label {
       color: var(--muted);
       font-size: 13px;
+      margin-bottom: 4px;
     }
-    .balance-val {
+
+    .big-amount {
       font-size: 28px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--primary);
-      margin: 6px 0;
+      letter-spacing: 0.3px;
     }
-    .row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-    }
-    input, select {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 11px 12px;
-      border-radius: 8px;
+
+    .sub-amount {
       font-size: 14px;
-      margin-bottom: 10px;
+      color: var(--green);
+      margin-top: 4px;
     }
-    button {
+
+    /* Buttons & Inputs */
+    .btn {
       width: 100%;
-      padding: 12px;
+      padding: 13px;
       border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
       cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
     }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
     .btn-primary {
       background: var(--primary);
       color: var(--primary-text);
     }
+
+    .btn-secondary {
+      background: var(--card-hover);
+      color: var(--text);
+    }
+
     .btn-green {
       background: var(--green);
       color: #0b0e11;
     }
+
     .btn-red {
       background: var(--red);
-      color: #fff;
+      color: #ffffff;
     }
-    .btn-outline {
-      background: transparent;
+
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
     }
-    .price-up { color: var(--green); font-weight: 600; }
-    .price-down { color: var(--red); font-weight: 600; }
-    .chart-box {
-      height: 110px;
+
+    input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Ticker & Stats */
+    .row {
       display: flex;
-      align-items: flex-end;
-      gap: 6px;
-      padding-top: 16px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
     }
-    .bar {
-      flex: 1;
-      background: var(--green);
-      border-radius: 4px 4px 0 0;
-      min-height: 15px;
-      transition: height 0.3s;
+
+    .row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
-    .nav {
+
+    .badge-green {
+      background: rgba(14, 203, 129, 0.15);
+      color: var(--green);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .badge-gold {
+      background: rgba(240, 185, 11, 0.15);
+      color: var(--primary);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
@@ -159,301 +240,530 @@
       border-top: 1px solid var(--border);
       display: flex;
       justify-content: space-around;
-      padding: 10px 0;
+      padding: 8px 0 10px;
+      z-index: 60;
     }
-    .nav button {
+
+    .nav-item {
       background: none;
+      border: none;
       color: var(--muted);
-      padding: 4px;
-      font-size: 12px;
+      font-size: 11px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      width: 25%;
     }
-    .nav button.active {
+
+    .nav-item.active {
       color: var(--primary);
+      font-weight: 700;
     }
-    .hidden { display: none; }
-    .tx-item {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2b3139;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 20px;
       font-size: 13px;
+      border: 1px solid var(--primary);
+      z-index: 100;
+      display: none;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
     }
-    .tx-item:last-child { border-bottom: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 400px;
+      padding: 20px;
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="logo">🐐 Goat K <span class="badge">$GK</span></div>
-  <div id="userTag" class="muted">Guest</div>
-</header>
+  <div id="toast"></div>
 
-<div class="container">
-  <!-- Sign Up / Bonus Screen -->
-  <div id="authSection" class="card">
-    <div class="title">स्वागत है! 25 $GK साइन-अप बोनस पाएँ</div>
-    <p class="muted" style="margin-bottom:12px;">अपना नाम और मोबाइल/ईमेल डालकर तुरंत ट्रेडिंग शुरू करें।</p>
-    <input type="text" id="regName" placeholder="आपका नाम (जैसे: Brijesh)" />
-    <input type="text" id="regContact" placeholder="मोबाइल नंबर या ईमेल" />
-    <button class="btn-primary" onclick="registerUser()">खाता बनाएँ और 25 $GK क्लेम करें</button>
-  </div>
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="coin-badge">$GK</div>
+      <div>
+        <div>Goat K <span style="color: var(--primary); font-size: 13px;">($GK)</span></div>
+        <div style="font-size: 11px; color: var(--muted);" id="headerUserTag">ग्लोबल क्रिप्टो एक्सचेंज</div>
+      </div>
+    </div>
+    <button class="admin-trigger" onclick="openAdminModal()">Admin</button>
+  </header>
 
-  <!-- Main App -->
-  <div id="appSection" class="hidden">
-    <!-- Home / Market Tab -->
-    <div id="tab-home">
-      <div class="card">
-        <div class="row">
-          <span class="muted">कुल $GK बैलेंस</span>
-          <span class="badge">Live Market</span>
-        </div>
-        <div class="balance-val"><span id="gkBal">0.00</span> $GK</div>
-        <div class="row">
-          <span class="muted">INR वॉलेट: ₹<span id="inrBal">1000.00</span></span>
-          <span class="muted">स्टेक्ड: <span id="stakedBal">0.00</span> $GK</span>
+  <!-- AUTH / SIGN-UP SCREEN -->
+  <main class="container" id="authSection">
+    <div class="card hero-balance" style="text-align: center; padding: 24px 16px;">
+      <div class="badge-gold" style="display: inline-block; margin-bottom: 10px;">🎁 वेलकम ऑफर</div>
+      <h1 style="font-size: 22px; margin-bottom: 8px;">Goat K ($GK) में स्वागत है</h1>
+      <p style="color: var(--muted); font-size: 14px; line-height: 1.5;">
+        अभी साइन-अप करें और तुरंत <strong style="color: var(--primary);">25 $GK</strong> वेलकम बोनस + फ्री डेमो ट्रेडिंग बैलेंस पाएं।
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="input-group">
+        <label>आपका नाम</label>
+        <input type="text" id="signupName" placeholder="उदा. Brijesh" />
+      </div>
+      <div class="input-group">
+        <label>मोबाइल नंबर या ईमेल</label>
+        <input type="text" id="signupContact" placeholder="9876543210 या email@example.com" />
+      </div>
+      <div class="input-group">
+        <label>रेफरल कोड (वैकल्पिक)</label>
+        <input type="text" id="signupRef" placeholder="GOAT2026" />
+      </div>
+      <button class="btn btn-primary" onclick="handleSignup()">25 $GK बोनस क्लेम करें</button>
+    </div>
+  </main>
+
+  <!-- MAIN APP SECTION -->
+  <main class="container" id="appSection" style="display: none;">
+
+    <!-- HOME SCREEN -->
+    <section id="screen-home" class="screen active">
+      <div class="card hero-balance">
+        <div class="label">कुल $GK बैलेंस</div>
+        <div class="big-amount"><span id="gkBalance">25.00</span> $GK</div>
+        <div class="sub-amount">≈ ₹<span id="inrValue">250.00</span> INR (1 $GK = ₹<span id="gkRateDisplay">10.00</span>)</div>
+        <div class="btn-grid">
+          <button class="btn btn-primary" onclick="switchTab('trade')">खरीदें / ट्रेड</button>
+          <button class="btn btn-secondary" onclick="switchTab('stake')">स्टेक (18% APY)</button>
         </div>
       </div>
 
       <div class="card">
+        <div style="font-weight: 700; margin-bottom: 8px; font-size: 15px;">लाइव मार्केट वॉच</div>
         <div class="row">
           <div>
-            <div class="title" style="margin:0;">GK / INR</div>
-            <div class="muted">Goat K Official Pair</div>
+            <div style="font-weight: 700;">Goat K / INR</div>
+            <div style="font-size: 12px; color: var(--muted);">$GK • स्पॉट</div>
           </div>
-          <div style="text-align:right;">
-            <div id="livePrice" style="font-size:18px;font-weight:700;">₹12.50</div>
-            <div id="priceChange" class="price-up">+4.20%</div>
+          <div style="text-align: right;">
+            <div style="font-weight: 700;">₹<span class="livePrice">10.00</span></div>
+            <div class="badge-green">+14.8%</div>
           </div>
         </div>
-        <div class="chart-box" id="chartBox"></div>
-      </div>
-
-      <div class="card">
-        <div class="title">तुरंत खरीदें / बेचें (Instant Trade)</div>
-        <input type="number" id="tradeQty" placeholder="$GK की मात्रा डालें (जैसे: 10)" />
         <div class="row">
-          <button class="btn-green" onclick="tradeGK('BUY')">Buy $GK</button>
-          <button class="btn-red" onclick="tradeGK('SELL')">Sell $GK</button>
+          <div>
+            <div style="font-weight: 700;">Bitcoin / INR</div>
+            <div style="font-size: 12px; color: var(--muted);">BTC • स्पॉट</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-weight: 700;">₹84,52,100</div>
+            <div class="badge-green">+2.4%</div>
+          </div>
+        </div>
+        <div class="row">
+          <div>
+            <div style="font-weight: 700;">Ethereum / INR</div>
+            <div style="font-size: 12px; color: var(--muted);">ETH • स्पॉट</div>
+          </div>
+          <div style="text-align: right;">
+            <div style="font-weight: 700;">₹2,88,450</div>
+            <div class="badge-green">+3.1%</div>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Staking Tab -->
-    <div id="tab-stake" class="hidden">
       <div class="card">
-        <div class="title">$GK स्टेकिंग पूल (18% APY)</div>
-        <p class="muted" style="margin-bottom:12px;">अपने $GK कॉइन स्टेक करें और हर बार रिवॉर्ड क्लेम करें।</p>
-        <input type="number" id="stakeQty" placeholder="स्टेक करने के लिए $GK डालें" />
-        <div class="row">
-          <button class="btn-primary" onclick="stakeTokens()">Stake करें</button>
-          <button class="btn-outline" onclick="claimReward()">रिवॉर्ड क्लेम करें</button>
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <div>
+            <div style="font-weight: 700; font-size: 15px;">डेली चेक-इन रिवॉर्ड</div>
+            <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">रोज़ाना +2 $GK फ्री कमाएं</div>
+          </div>
+          <button class="btn btn-green" style="width: auto; padding: 8px 14px; font-size: 13px;" onclick="claimDaily()">क्लेम +2 $GK</button>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Wallet & History Tab -->
-    <div id="tab-wallet" class="hidden">
+    <!-- TRADE SCREEN -->
+    <section id="screen-trade" class="screen">
       <div class="card">
-        <div class="title">डेमो INR फंड जोड़ें</div>
-        <button class="btn-outline" onclick="addDemoINR()">+ ₹500 डेमो बैलेंस जोड़ें</button>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+          <div>
+            <div style="font-weight: 800; font-size: 18px;">$GK / INR</div>
+            <div style="font-size: 12px; color: var(--muted);">डेमो कैश: ₹<span id="demoCash">1000.00</span></div>
+          </div>
+          <div class="badge-gold">₹<span class="livePrice">10.00</span> / $GK</div>
+        </div>
+
+        <div class="input-group">
+          <label>मात्रा ($GK में दर्ज करें)</label>
+          <input type="number" id="tradeQty" placeholder="उदा. 10" min="1" />
+        </div>
+
+        <div class="btn-grid">
+          <button class="btn btn-green" onclick="executeTrade('BUY')">खरीदें (BUY)</button>
+          <button class="btn btn-red" onclick="executeTrade('SELL')">बेचें (SELL)</button>
+        </div>
       </div>
+
       <div class="card">
-        <div class="title">ट्रांज़ैक्शन हिस्ट्री</div>
-        <div id="txList" class="muted">कोई ट्रांज़ैक्शन नहीं है।</div>
+        <div style="font-weight: 700; margin-bottom: 8px;">हाल के ऑर्डर</div>
+        <div id="tradeHistory" style="font-size: 13px; color: var(--muted);">अभी तक कोई ऑर्डर नहीं है।</div>
       </div>
-    </div>
+    </section>
 
-    <!-- Founder Admin Tab -->
-    <div id="tab-admin" class="hidden">
-      <div class="card" id="adminLock">
-        <div class="title">🔒 Founder Admin Panel</div>
-        <p class="muted" style="margin-bottom:10px;">एडमिन पैनल खोलने के लिए PIN डालें (डिफ़ॉल्ट: 1234)</p>
-        <input type="password" id="adminPinInput" placeholder="Admin PIN डालें" />
-        <button class="btn-primary" onclick="unlockAdmin()">अनलॉक करें</button>
+    <!-- STAKING SCREEN -->
+    <section id="screen-stake" class="screen">
+      <div class="card hero-balance">
+        <div class="label">कुल स्टेक किए गए $GK</div>
+        <div class="big-amount"><span id="stakedAmount">0.00</span> $GK</div>
+        <div class="sub-amount">अनुमानित वार्षिक रिटर्न: 18% APY</div>
       </div>
-      <div class="card hidden" id="adminControls">
-        <div class="title">⚙️ Founder Controls ($GK)</div>
-        <label class="muted">नया $GK लाइव प्राइस सेट करें (₹)</label>
-        <input type="number" id="newPriceInput" placeholder="जैसे: 15.00" />
-        <button class="btn-primary" onclick="setCustomPrice()" style="margin-bottom:12px;">प्राइस अपडेट करें</button>
 
-        <label class="muted">यूज़र को बोनस $GK भेजें</label>
-        <input type="number" id="airdropInput" placeholder="मात्रा (जैसे: 50)" />
-        <button class="btn-green" onclick="airdropGK()" style="margin-bottom:12px;">बोनस भेजें</button>
+      <div class="card">
+        <div class="input-group">
+          <label>स्टेक करने के लिए $GK दर्ज करें</label>
+          <input type="number" id="stakeInput" placeholder="उदा. 10" min="1" />
+        </div>
+        <div class="btn-grid">
+          <button class="btn btn-primary" onclick="stakeTokens()">स्टेक करें</button>
+          <button class="btn btn-secondary" onclick="unstakeTokens()">अनस्टेक + रिवॉर्ड</button>
+        </div>
+      </div>
+    </section>
 
-        <label class="muted">Supabase Anon Key (वैकल्पिक क्लाउड सिंक)</label>
-        <input type="text" id="supaKeyInput" placeholder="eyJhbGci..." />
-        <button class="btn-outline" onclick="saveSupabaseKey()">Supabase कनेक्ट करें</button>
+    <!-- WALLET SCREEN -->
+    <section id="screen-wallet" class="screen">
+      <div class="card">
+        <div class="label">प्रोफ़ाइल और वॉलेट विवरण</div>
+        <div class="row">
+          <span style="color: var(--muted);">यूज़र नाम</span>
+          <strong id="profileName">-</strong>
+        </div>
+        <div class="row">
+          <span style="color: var(--muted);">संपर्क</span>
+          <strong id="profileContact">-</strong>
+        </div>
+        <div class="row">
+          <span style="color: var(--muted);">उपलब्ध $GK</span>
+          <strong style="color: var(--primary);"><span id="walletGk">25.00</span> $GK</strong>
+        </div>
+        <div class="row">
+          <span style="color: var(--muted);">स्टेकिंग लॉक</span>
+          <strong><span id="walletStaked">0.00</span> $GK</strong>
+        </div>
+        <div class="row">
+          <span style="color: var(--muted);">डेमो INR बैलेंस</span>
+          <strong>₹<span id="walletInr">1000.00</span></strong>
+        </div>
+      </div>
+
+      <button class="btn btn-secondary" onclick="logoutUser()">लॉगआउट / रीसेट डेटा</button>
+    </section>
+
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" id="bottomNav" style="display: none;">
+    <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+      <span class="nav-icon">🏠</span>
+      <span>होम</span>
+    </button>
+    <button class="nav-item" id="nav-trade" onclick="switchTab('trade')">
+      <span class="nav-icon">📈</span>
+      <span>ट्रेड</span>
+    </button>
+    <button class="nav-item" id="nav-stake" onclick="switchTab('stake')">
+      <span class="nav-icon">💎</span>
+      <span>स्टेक</span>
+    </button>
+    <button class="nav-item" id="nav-wallet" onclick="switchTab('wallet')">
+      <span class="nav-icon">👛</span>
+      <span>वॉलेट</span>
+    </button>
+  </nav>
+
+  <!-- FOUNDER ADMIN MODAL -->
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+        <h3 style="font-size: 17px; color: var(--primary);">Founder Admin Panel</h3>
+        <button onclick="closeAdminModal()" style="background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer;">✕</button>
+      </div>
+
+      <div id="adminLoginBox">
+        <div class="input-group">
+          <label>एडमिन PIN दर्ज करें (डिफ़ॉल्ट: 5155)</label>
+          <input type="password" id="adminPinInput" placeholder="••••" maxlength="6" />
+        </div>
+        <button class="btn btn-primary" onclick="verifyAdminPin()">अनलॉक करें</button>
+      </div>
+
+      <div id="adminControlsBox" style="display: none;">
+        <div class="input-group">
+          <label>नया $GK रेट सेट करें (₹ में)</label>
+          <input type="number" id="newGkRate" placeholder="उदा. 15" />
+        </div>
+        <button class="btn btn-green" style="margin-bottom: 10px;" onclick="updateGkRate()">रेट अपडेट करें</button>
+
+        <div class="input-group">
+          <label>एयरड्रॉप / बोनस $GK जोड़ें</label>
+          <input type="number" id="airdropQty" placeholder="उदा. 50" />
+        </div>
+        <button class="btn btn-primary" onclick="adminAirdrop()">वॉलेट में $GK भेजें</button>
       </div>
     </div>
   </div>
-</div>
 
-<div class="nav hidden" id="bottomNav">
-  <button class="active" onclick="switchTab('home', this)">📈 मार्केट</button>
-  <button onclick="switchTab('stake', this)">💰 स्टेकिंग</button>
-  <button onclick="switchTab('wallet', this)">👛 वॉलेट</button>
-  <button onclick="switchTab('admin', this)">🛡️ एडमिन</button>
-</div>
+  <script>
+    const FOUNDER_PIN = "5155";
+    let state = {
+      loggedIn: false,
+      name: "",
+      contact: "",
+      gk: 25.0,
+      staked: 0.0,
+      inr: 1000.0,
+      rate: 10.0,
+      orders: []
+    };
 
-<script>
-  const SUPABASE_URL = "https://nmhpbghgbyjxgrhuhdfc.supabase.co";
-  let state = JSON.parse(localStorage.getItem("goat_k_state")) || {
-    user: null,
-    gk: 0,
-    inr: 1000,
-    staked: 0,
-    price: 12.50,
-    history: [],
-    candles: [40, 55, 48, 65, 60, 78, 72, 90],
-    supaKey: ""
-  };
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        t.style.display = "none";
+      }, 2800);
+    }
 
-  function saveState() {
-    localStorage.setItem("goat_k_state", JSON.stringify(state));
-    render();
-  }
+    function saveState() {
+      localStorage.setItem("goat_k_state_v1", JSON.stringify(state));
+      renderUI();
+    }
 
-  function registerUser() {
-    const name = document.getElementById("regName").value.trim();
-    const contact = document.getElementById("regContact").value.trim();
-    if (!name || !contact) return alert("कृपया नाम और मोबाइल/ईमेल भरें।");
-    state.user = { name, contact };
-    state.gk += 25;
-    addTx("🎉 साइन-अप बोनस: +25 $GK प्राप्त हुए");
-    saveState();
-  }
+    function loadState() {
+      const saved = localStorage.getItem("goat_k_state_v1");
+      if (saved) {
+        try {
+          state = Object.assign(state, JSON.parse(saved));
+        } catch (e) {}
+      }
+      renderUI();
+    }
 
-  function addTx(msg) {
-    const time = new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" });
-    state.history.unshift(`${time} — ${msg}`);
-    if (state.history.length > 15) state.history.pop();
-  }
+    function handleSignup() {
+      const name = document.getElementById("signupName").value.trim();
+      const contact = document.getElementById("signupContact").value.trim();
+      if (!name || !contact) {
+        showToast("कृपया नाम और संपर्क जानकारी भरें!");
+        return;
+      }
+      state.loggedIn = true;
+      state.name = name;
+      state.contact = contact;
+      state.gk = 25.0;
+      state.inr = 1000.0;
+      saveState();
+      showToast("बधाई हो! 25 $GK वेलकम बोनस मिल गया 🎉");
+    }
 
-  function tradeGK(type) {
-    const qty = parseFloat(document.getElementById("tradeQty").value);
-    if (!qty || qty <= 0) return alert("सही मात्रा डालें।");
-    const total = qty * state.price;
-    if (type === "BUY") {
-      if (state.inr < total) return alert("INR बैलेंस कम है!");
-      state.inr -= total;
-      state.gk += qty;
-      addTx(`🟢 खरीदा: ${qty} $GK (₹${total.toFixed(2)})`);
-    } else {
-      if (state.gk < qty) return alert("$GK बैलेंस कम है!");
+    function switchTab(tab) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+      document.getElementById("screen-" + tab).classList.add("active");
+      document.getElementById("nav-" + tab).classList.add("active");
+    }
+
+    function claimDaily() {
+      state.gk += 2;
+      saveState();
+      showToast("+2 $GK डेली रिवॉर्ड जुड़ गया!");
+    }
+
+    function executeTrade(type) {
+      const qty = parseFloat(document.getElementById("tradeQty").value);
+      if (!qty || qty <= 0) {
+        showToast("सही मात्रा दर्ज करें!");
+        return;
+      }
+      const totalInr = qty * state.rate;
+
+      if (type === "BUY") {
+        if (state.inr < totalInr) {
+          showToast("पर्याप्त डेमो INR बैलेंस नहीं है!");
+          return;
+        }
+        state.inr -= totalInr;
+        state.gk += qty;
+        state.orders.unshift(`BUY ${qty} $GK @ ₹${state.rate}`);
+        showToast(`${qty} $GK खरीदे गए!`);
+      } else {
+        if (state.gk < qty) {
+          showToast("पर्याप्त $GK बैलेंस नहीं है!");
+          return;
+        }
+        state.gk -= qty;
+        state.inr += totalInr;
+        state.orders.unshift(`SELL ${qty} $GK @ ₹${state.rate}`);
+        showToast(`${qty} $GK बेचे गए!`);
+      }
+      document.getElementById("tradeQty").value = "";
+      saveState();
+    }
+
+    function stakeTokens() {
+      const qty = parseFloat(document.getElementById("stakeInput").value);
+      if (!qty || qty <= 0 || qty > state.gk) {
+        showToast("स्टेक के लिए उपलब्ध $GK जांचें!");
+        return;
+      }
       state.gk -= qty;
-      state.inr += total;
-      addTx(`🔴 बेचा: ${qty} $GK (₹${total.toFixed(2)})`);
+      state.staked += qty;
+      document.getElementById("stakeInput").value = "";
+      saveState();
+      showToast(`${qty} $GK स्टेक पर लगाए गए 💎`);
     }
-    document.getElementById("tradeQty").value = "";
-    saveState();
-  }
 
-  function stakeTokens() {
-    const qty = parseFloat(document.getElementById("stakeQty").value);
-    if (!qty || qty <= 0 || state.gk < qty) return alert("पर्याप्त $GK नहीं है।");
-    state.gk -= qty;
-    state.staked += qty;
-    addTx(`🔒 स्टेक किया: ${qty} $GK`);
-    document.getElementById("stakeQty").value = "";
-    saveState();
-  }
-
-  function claimReward() {
-    if (state.staked <= 0) return alert("पहले कुछ $GK स्टेक करें।");
-    const reward = +(state.staked * 0.05).toFixed(2);
-    state.gk += reward;
-    addTx(`🎁 स्टेकिंग रिवॉर्ड: +${reward} $GK`);
-    saveState();
-  }
-
-  function addDemoINR() {
-    state.inr += 500;
-    addTx("💵 +₹500 डेमो फंड जोड़ा गया");
-    saveState();
-  }
-
-  function unlockAdmin() {
-    const pin = document.getElementById("adminPinInput").value;
-    if (pin === "1234") {
-      document.getElementById("adminLock").classList.add("hidden");
-      document.getElementById("adminControls").classList.remove("hidden");
-    } else {
-      alert("गलत PIN!");
+    function unstakeTokens() {
+      if (state.staked <= 0) {
+        showToast("कोई स्टेक बैलेंस नहीं है!");
+        return;
+      }
+      const reward = +(state.staked * 0.05).toFixed(2);
+      const total = state.staked + reward;
+      state.gk += total;
+      state.staked = 0;
+      saveState();
+      showToast(`अनस्टेक सफल! +${reward} $GK रिवॉर्ड मिला`);
     }
-  }
 
-  function setCustomPrice() {
-    const p = parseFloat(document.getElementById("newPriceInput").value);
-    if (!p || p <= 0) return;
-    state.price = p;
-    state.candles.push(Math.min(100, Math.max(15, Math.round(p * 5))));
-    if (state.candles.length > 10) state.candles.shift();
-    addTx(`📢 एडमिन ने $GK प्राइस ₹${p.toFixed(2)} किया`);
-    saveState();
-  }
-
-  function airdropGK() {
-    const amt = parseFloat(document.getElementById("airdropInput").value);
-    if (!amt || amt <= 0) return;
-    state.gk += amt;
-    addTx(`🚀 Founder एयरड्रॉप: +${amt} $GK`);
-    saveState();
-  }
-
-  function saveSupabaseKey() {
-    const key = document.getElementById("supaKeyInput").value.trim();
-    if (!key) return alert("Anon Key पेस्ट करें।");
-    state.supaKey = key;
-    saveState();
-    alert("Supabase प्रोजेक्ट सेव हो गया!");
-  }
-
-  function switchTab(tab, btn) {
-    ["home", "stake", "wallet", "admin"].forEach(t => {
-      document.getElementById("tab-" + t).classList.add("hidden");
-    });
-    document.getElementById("tab-" + tab).classList.remove("hidden");
-    document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-  }
-
-  function render() {
-    if (state.user) {
-      document.getElementById("authSection").classList.add("hidden");
-      document.getElementById("appSection").classList.remove("hidden");
-      document.getElementById("bottomNav").classList.remove("hidden");
-      document.getElementById("userTag").innerText = state.user.name;
+    function openAdminModal() {
+      document.getElementById("adminModal").classList.add("open");
     }
-    document.getElementById("gkBal").innerText = state.gk.toFixed(2);
-    document.getElementById("inrBal").innerText = state.inr.toFixed(2);
-    document.getElementById("stakedBal").innerText = state.staked.toFixed(2);
-    document.getElementById("livePrice").innerText = "₹" + state.price.toFixed(2);
 
-    const chart = document.getElementById("chartBox");
-    chart.innerHTML = state.candles.map((v, i) => {
-      const color = i > 0 && v < state.candles[i - 1] ? "var(--red)" : "var(--green)";
-      return `<div class="bar" style="height:${v}%;background:${color};"></div>`;
-    }).join("");
+    function closeAdminModal() {
+      document.getElementById("adminModal").classList.remove("open");
+    }
 
-    const txBox = document.getElementById("txList");
-    txBox.innerHTML = state.history.length
-      ? state.history.map(item => `<div class="tx-item">${item}</div>`).join("")
-      : "कोई ट्रांज़ैक्शन नहीं है।";
-  }
+    function verifyAdminPin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === FOUNDER_PIN) {
+        document.getElementById("adminLoginBox").style.display = "none";
+        document.getElementById("adminControlsBox").style.display = "block";
+        showToast("Admin Panel अनलॉक हुआ");
+      } else {
+        showToast("गलत PIN!");
+      }
+    }
 
-  setInterval(() => {
-    if (!state.user) return;
-    const diff = (Math.random() - 0.48) * 0.25;
-    state.price = Math.max(1, +(state.price + diff).toFixed(2));
-    state.candles.push(Math.min(100, Math.max(15, Math.round(state.price * 5))));
-    if (state.candles.length > 10) state.candles.shift();
-    const chg = document.getElementById("priceChange");
-    chg.innerText = (diff >= 0 ? "+" : "") + ((diff / state.price) * 100).toFixed(2) + "%";
-    chg.className = diff >= 0 ? "price-up" : "price-down";
-    render();
-  }, 4000);
+    function updateGkRate() {
+      const r = parseFloat(document.getElementById("newGkRate").value);
+      if (r && r > 0) {
+        state.rate = r;
+        saveState();
+        showToast(`नया रेट ₹${r} सेट किया गया`);
+      }
+    }
 
-  render();
-</script>
+    function adminAirdrop() {
+      const q = parseFloat(document.getElementById("airdropQty").value);
+      if (q && q > 0) {
+        state.gk += q;
+        saveState();
+        showToast(`${q} $GK वॉलेट में जोड़ दिए गए!`);
+      }
+    }
+
+    function logoutUser() {
+      localStorage.removeItem("goat_k_state_v1");
+      location.reload();
+    }
+
+    function renderUI() {
+      const authSec = document.getElementById("authSection");
+      const appSec = document.getElementById("appSection");
+      const nav = document.getElementById("bottomNav");
+
+      if (state.loggedIn) {
+        authSec.style.display = "none";
+        appSec.style.display = "block";
+        nav.style.display = "flex";
+        document.getElementById("headerUserTag").textContent = "नमस्ते, " + state.name;
+      } else {
+        authSec.style.display = "block";
+        appSec.style.display = "none";
+        nav.style.display = "none";
+      }
+
+      document.getElementById("gkBalance").textContent = state.gk.toFixed(2);
+      document.getElementById("inrValue").textContent = (state.gk * state.rate).toFixed(2);
+      document.getElementById("gkRateDisplay").textContent = state.rate.toFixed(2);
+      document.querySelectorAll(".livePrice").forEach(el => el.textContent = state.rate.toFixed(2));
+      document.getElementById("demoCash").textContent = state.inr.toFixed(2);
+      document.getElementById("stakedAmount").textContent = state.staked.toFixed(2);
+
+      document.getElementById("profileName").textContent = state.name || "-";
+      document.getElementById("profileContact").textContent = state.contact || "-";
+      document.getElementById("walletGk").textContent = state.gk.toFixed(2);
+      document.getElementById("walletStaked").textContent = state.staked.toFixed(2);
+      document.getElementById("walletInr").textContent = state.inr.toFixed(2);
+
+      const histEl = document.getElementById("tradeHistory");
+      if (state.orders.length > 0) {
+        histEl.innerHTML = state.orders.slice(0, 6).map(o => `<div class="row"><span>${o}</span><span class="badge-green">पूर्ण</span></div>`).join("");
+      }
+    }
+
+    // PWA Service Worker Registration
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("sw.js").catch(() => {});
+      });
+    }
+
+    loadState();
+  </script>
 </body>
 </html>
+
 
