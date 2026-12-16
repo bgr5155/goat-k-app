@@ -1,0 +1,15 @@
+{
+  "name": "Goat K ($GK) Crypto Exchange",
+  "short_name": "Goat K",
+  "start_url": "/goat-k-app/",
+  "display": "standalone",
+  "background_color": "#0b0e11",
+  "theme_color": "#f0b90b",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/1998/1998664.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
